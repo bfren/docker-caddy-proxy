@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.7] - 2026-12-06
+
+### Changed
+
+- Base image updated to `bfren/alpine-s6` [7.1.0](https://github.com/bfren/docker-alpine-s6/blob/v7.1.0/CHANGELOG.md),
+  which moves from Alpine 3.24 to 3.25, `bfren/alpine` 4.1.0 and BusyBox 1.38.0.
+
 ## [2.0.6] - 2026-12-03
 
 ### Changed
@@ -100,6 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `auth` in `conf.json` must be `true`, `false` or a list of user names. Anything else (e.g. `"auth": "fred"` instead
   of `["fred"]`) was treated as `true`, letting every user in - it is now a configuration error.
 
+[2.0.7]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.6...v2.0.7
 [2.0.6]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.5...v2.0.6
 [2.0.5]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.4...v2.0.5
 [2.0.4]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.3...v2.0.4
