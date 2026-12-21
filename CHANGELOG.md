@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.9] - 2026-12-21
+
+### Changed
+
+- Base image updated to `bfren/alpine-s6` [7.1.2](https://github.com/bfren/docker-alpine-s6/blob/v7.1.2/CHANGELOG.md),
+  which moves to Nushell 0.118.0. Your own Nushell scripts may need changes - see that changelog. Caddy stays on 2.11.9.
+
 ## [2.0.8] - 2026-12-16
 
 ### Security
@@ -114,6 +121,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `auth` in `conf.json` must be `true`, `false` or a list of user names. Anything else (e.g. `"auth": "fred"` instead
   of `["fred"]`) was treated as `true`, letting every user in - it is now a configuration error.
 
+[2.0.9]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.8...v2.0.9
 [2.0.8]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.7...v2.0.8
 [2.0.7]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.6...v2.0.7
 [2.0.6]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.5...v2.0.6

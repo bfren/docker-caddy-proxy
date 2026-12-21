@@ -34,6 +34,9 @@ export def main []: nothing -> nothing {
     } catch {|e|
         bf write error $"Unable to reach ($url): ($e.msg)" token
     }
+    # since Nushell 0.118 a failed connection with --allow-errors --full returns a null status and an error message instead of
+    # throwing an error, so catch does not see it
+    if $response.status == null { bf write error $"Unable to reach ($url): ($response.error)" token }
 
     let failed = status_error $response.status
     if $failed != "" { bf write error $failed token }
