@@ -27,6 +27,7 @@ export def normalise__applies_defaults_from_opts [] {
     assert equal true $result.redirect_to_primary
     assert equal false $result.custom
     assert equal false $result.auth
+    assert equal "" $result.user_header
     assert equal [] $result.aliases
     assert equal [] $result.routes
     assert equal true $result.clacks
@@ -222,6 +223,28 @@ export def validate__rejects_auth_that_is_not_a_bool_or_list [] {
     assert not (do $check true | any {|x| $x | str contains $message })
     assert not (do $check false | any {|x| $x | str contains $message })
     assert not (do $check ["bob"] | any {|x| $x | str contains $message })
+}
+
+export def validate__rejects_user_header_without_auth [] {
+    let opts = helpers opts
+    let check = {|auth| validate [(normalise {primary: "a.test", upstream: "http://a", auth: $auth, userHeader: "X-User"} $opts)] $opts }
+
+    assert equal ["a.test: userHeader requires auth."] (do $check false)
+    assert equal [] (do $check true)
+    assert equal [] (do $check ["bob"])
+}
+
+export def validate__rejects_invalid_user_header [] {
+    let opts = helpers opts
+    let message = "userHeader must be a header name"
+    let check = {|name| validate [(normalise {primary: "a.test", upstream: "http://a", auth: true, userHeader: $name} $opts)] $opts }
+
+    for name in ["X User" "X-User:" "X-User\n" "{http.auth.user.id}" " " true 1 ["X-User"]] {
+        assert (do $check $name | any {|x| $x | str contains $message }) $"($name | to json) should be rejected"
+    }
+    for name in ["X-Authentik-Username" "Remote_User" "" null] {
+        assert equal [] (do $check $name)
+    }
 }
 
 export def validate__checks_routes [] {

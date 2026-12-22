@@ -121,6 +121,15 @@ export def auth_handler [
     }
 }
 
+# Build a handler that tells the upstream who has logged in - only use it after auth_handler: without a user, Caddy sends
+# the literal text {http.auth.user.id}, which an app that trusts the header would take as a user name
+export def user_header_handler [
+    name: string    # Request header name
+]: nothing -> record {
+    # set (not add), so a value sent by the browser is always replaced
+    {handler: "headers", request: {set: {$name: ["{http.auth.user.id}"]}}}
+}
+
 # Build a route for an entry in a domain's 'routes' in conf.json
 export def path_route [
     --retry: string = ""    # Keep retrying upstreams that cannot be reached for this long (see reverse_proxy)
@@ -180,6 +189,7 @@ export def domain_route [
         ...(if $d.compress { [(encode_handler)] } else { [] })
         (headers_handler --clacks=$d.clacks $d.headers)
         ...(if $d.auth != false { [(auth_handler $d.auth $opts.users)] } else { [] })
+        ...(if $d.auth != false and $d.user_header != "" { [(user_header_handler $d.user_header)] } else { [] })
     ]
 
     # routes from conf.json, and the default upstream

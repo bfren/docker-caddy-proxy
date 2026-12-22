@@ -105,7 +105,7 @@ export def build__never_logs_health_server [] {
 
 export def build__generates_valid_caddy_configuration [] {
     let input = [
-        {primary: "a.test", upstream: "http://a:5000", aliases: ["www.a.test"], redirectToPrimary: true, auth: true}
+        {primary: "a.test", upstream: "http://a:5000", aliases: ["www.a.test"], redirectToPrimary: true, auth: true, userHeader: "X-User"}
         {primary: "b.test", upstream: ["https://b1" "https://b2"], lb: "round_robin", headers: {"X-Frame-Options": "DENY"}}
         {primary: "c.test", upstream: "http://c", aliases: ["*.c.test"], challenge: "dns", routes: [
             {path: "/api/*", upstream: "http://api", stripPrefix: "/api"}

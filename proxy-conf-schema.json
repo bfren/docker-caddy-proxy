@@ -164,6 +164,11 @@
                         }
                     ]
                 },
+                "userHeader": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]*$",
+                    "description": "Request header used to send the logged-in user name to the upstream, e.g. X-Authentik-Username - requires auth. A value sent by the browser is always replaced."
+                },
                 "headers": {
                     "type": "object",
                     "description": "Response headers to add or override (the secure headers are always added unless overridden) - null stops a header being added, e.g. X-Frame-Options for Vaultwarden.",

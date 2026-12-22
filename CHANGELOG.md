@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-22
+
+### Added
+
+- `userHeader` in `conf.json` sends the logged-in user's name to the upstream in a request header, for apps that trust
+  one from the proxy (e.g. `"userHeader": "X-Authentik-Username"`). It replaces any value the browser sends, and
+  requires `auth`. It is off by default, so existing domains don't change.
+
+### Changed
+
+- The `$schema` written into a generated or converted `conf.json` is now
+  `https://schemas.bfren.dev/docker/caddy-proxy/domains/2026-12.json`, which adds `userHeader`. The 2026-11 schema still
+  works, but editors using it flag `userHeader` as unknown - change `$schema` in your `conf.json` before using it.
+
 ## [2.0.9] - 2026-12-21
 
 ### Changed
@@ -121,6 +135,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `auth` in `conf.json` must be `true`, `false` or a list of user names. Anything else (e.g. `"auth": "fred"` instead
   of `["fred"]`) was treated as `true`, letting every user in - it is now a configuration error.
 
+[2.1.0]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.9...v2.1.0
 [2.0.9]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.8...v2.0.9
 [2.0.8]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.7...v2.0.8
 [2.0.7]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.6...v2.0.7

@@ -23,7 +23,7 @@ This is the successor to [bfren/nginx-proxy](https://github.com/bfren/docker-ngi
 ```yaml
 services:
   proxy:
-    image: quay.io/bfren/caddy-proxy:2.0
+    image: quay.io/bfren/caddy-proxy:2.1
     restart: unless-stopped
     ports:
       - "0.0.0.0:80:80"
@@ -48,7 +48,7 @@ This example is also in [`docker-compose.yml`](docker-compose.yml).
 
 ```json
 {
-    "$schema": "https://schemas.bfren.dev/docker/caddy-proxy/domains/2026-11.json",
+    "$schema": "https://schemas.bfren.dev/docker/caddy-proxy/domains/2026-12.json",
     "domains": [
         { "primary": "app.example.com", "aliases": [ "www.app.example.com" ], "upstream": "http://app:80" }
     ]
@@ -83,8 +83,8 @@ Images are published to Docker Hub (`bfren/caddy-proxy`) and Quay.io (`quay.io/b
 | --------- | ------- | ------------------------------------------ |
 | `latest`  |         | You always want the newest image           |
 | `MAJOR`   | `2`     | You want updates, but not breaking changes |
-| `MINOR`   | `2.0`   | You want fixes only - **recommended**      |
-| `VERSION` | `2.0.9` | You want to pin this image exactly         |
+| `MINOR`   | `2.1`   | You want fixes only - **recommended**      |
+| `VERSION` | `2.1.0` | You want to pin this image exactly         |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
@@ -156,7 +156,7 @@ On start-up, `conf.json` is read (or converted from nginx-proxy format, or gener
 
 ### conf.json
 
-Domains are defined in `/ssl/conf.json` - see [`proxy-conf-sample.json`](proxy-conf-sample.json) for an example and [the schema](https://schemas.bfren.dev/docker/caddy-proxy/domains/2026-11.json) for the full definition. Add `$schema` (as in the Quickstart) for validation and autocomplete.
+Domains are defined in `/ssl/conf.json` - see [`proxy-conf-sample.json`](proxy-conf-sample.json) for an example and [the schema](https://schemas.bfren.dev/docker/caddy-proxy/domains/2026-12.json) for the full definition. Add `$schema` (as in the Quickstart) for validation and autocomplete.
 
 | Property            | Description                                                                    |
 | ------------------- | ------------------------------------------------------------------------------ |
@@ -169,6 +169,7 @@ Domains are defined in `/ssl/conf.json` - see [`proxy-conf-sample.json`](proxy-c
 | `dnsOverrideDomain` | Where to create DNS challenge records (`""` to disable).                       |
 | `redirectToPrimary` | Redirect aliases to the primary domain.                                        |
 | `auth`              | Basic auth: `false` (default), `true` for all users, or a list of names.       |
+| `userHeader`        | Send the logged-in user's name upstream in this header - see below.            |
 | `headers`           | Response headers to add or override - `null` stops the proxy adding one.       |
 | `routes`            | Extra routes, before the default upstream - see below.                         |
 | `compress`          | `false` to turn off compression.                                               |
@@ -193,6 +194,19 @@ Each route can have a `path` (e.g. `/api/*` - without one it matches everything)
     { "path": "/files/*", "root": "/www/files" }
 ]
 ```
+
+### Passing the logged-in user to an app
+
+Some apps have no login of their own and trust a request header from the proxy instead, e.g. [Rivendell](https://github.com/bfren/rivendell), or Grafana with its auth proxy turned on. Set `userHeader` to the header the app expects:
+
+```json
+{ "primary": "app.example.com", "upstream": "http://app:8080", "auth": [ "me" ], "userHeader": "X-Authentik-Username" }
+```
+
+* The header holds the name used to log in, and replaces any value the browser sends.
+* It needs `auth` - without it there is no user to pass on, so it is a configuration error.
+* It isn't set for routes in `*.before.json` files, which skip `auth` and pass on whatever the browser sends - never use one to proxy to an app that trusts the header.
+* Make sure the app can only be reached through the proxy (e.g. don't publish its port) - anyone who can reach it directly can send the header themselves.
 
 ### Defaults
 
@@ -222,7 +236,7 @@ Each domain's Caddy configuration is generated into `/sites/<primary>.json`: its
 
 Your routes go after the security headers and basic auth, so they are protected like the rest of the site, and before `routes` and the default upstream.
 
-A file ending `.before.json` goes first instead - before alias redirects, AI bot blocking, security headers, compression and basic auth. Use it only for a route that must **not** be protected, e.g. a public `/health` endpoint on a site that otherwise needs a login. A warning is logged when one is loaded.
+A file ending `.before.json` goes first instead - before alias redirects, AI bot blocking, security headers, compression, basic auth and `userHeader`. Use it only for a route that must **not** be protected, e.g. a public `/health` endpoint on a site that otherwise needs a login. A warning is logged when one is loaded.
 
 Files load in natural sort order, so use lower case names with a two-digit prefix, e.g. `10-health.before.json`, `20-api.json`. Nginx `*.conf` files from nginx-proxy are ignored, with a warning.
 
