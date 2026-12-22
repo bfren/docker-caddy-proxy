@@ -313,6 +313,24 @@ export def domain_route__adds_auth_when_enabled [] {
     assert str contains $result "http_basic"
 }
 
+export def domain_route__sets_user_header_straight_after_auth [] {
+    let d = conf normalise {primary: "a.test", upstream: "http://a", auth: true, userHeader: "X-User"} (helpers opts)
+
+    let handlers = domain_route $d (helpers opts) | subroutes $in | where {|r| ($r | to json) =~ "http_basic" } | first | get handle
+    let auth_index = $handlers | enumerate | where item.handler == "authentication" | first | get index
+
+    assert equal {handler: "headers", request: {set: {"X-User": ["{http.auth.user.id}"]}}} ($handlers | get ($auth_index + 1))
+}
+
+export def domain_route__never_sends_user_header_without_auth [] {
+    let without_auth = conf normalise {primary: "a.test", upstream: "http://a", userHeader: "X-User"} (helpers opts)
+    let without_header = conf normalise {primary: "a.test", upstream: "http://a", auth: true} (helpers opts)
+
+    for d in [$without_auth $without_header] {
+        assert not (domain_route $d (helpers opts) | to json | str contains "http.auth.user.id")
+    }
+}
+
 
 #======================================================================================================================
 # path_route

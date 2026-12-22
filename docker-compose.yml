@@ -1,6 +1,6 @@
 services:
   proxy:
-    image: quay.io/bfren/caddy-proxy:2.0
+    image: quay.io/bfren/caddy-proxy:2.1
     restart: unless-stopped
     ports:
       - "0.0.0.0:80:80"

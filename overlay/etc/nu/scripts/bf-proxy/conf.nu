@@ -3,7 +3,7 @@ use bots.nu
 use tls.nu
 
 # Schema
-export const schema = "https://schemas.bfren.dev/docker/caddy-proxy/domains/2026-11.json"
+export const schema = "https://schemas.bfren.dev/docker/caddy-proxy/domains/2026-12.json"
 
 # Valid ACME challenge types
 export const challenges = ["http" "dns"]
@@ -13,6 +13,9 @@ export const duration_pattern = '^(\d+(ms|s|m))?$'
 
 # Valid host names (used for DNS challenge override domains)
 export const host_pattern = '^([a-z0-9_]([a-z0-9_-]*[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]*[a-z0-9])?$'
+
+# Valid request header names (used for userHeader)
+export const header_pattern = '^[A-Za-z0-9_-]+$'
 
 # Address of the health check server used by health.d/10-caddy.nu - bound to localhost so it is never exposed, and with no
 # access log so health checks do not fill the container log
@@ -134,6 +137,11 @@ export def normalise [
             | get --optional auth
             | default false
         )
+        # not converted to a string, so validate_domain can reject anything else (e.g. true)
+        user_header: ($d
+            | get --optional userHeader
+            | default ""
+        )
         headers: ($d
             | get --optional headers
             | default {}
@@ -226,6 +234,7 @@ export def validate_domain [
     let name = if $d.primary == "" { $"domains[($index)]" } else { $d.primary }
     let wildcards = hosts $d | where ($it | str starts-with "*")
     let auth_type = $d.auth | describe
+    let user_header_type = $d.user_header | describe
     let unknown_users = if ($auth_type | str starts-with "list") {
         $d.auth | where $it not-in ($opts.users | columns)
     } else {
@@ -281,6 +290,15 @@ export def validate_domain [
         [
             ($unknown_users | is-not-empty)
             $"unknown auth users ($unknown_users | str join ', ')"
+        ]
+        [
+            ($user_header_type != "string" or ($d.user_header != "" and not ($d.user_header =~ $header_pattern)))
+            "userHeader must be a header name, e.g. X-Authentik-Username"
+        ]
+        # without auth nobody has logged in, so there is no user to pass on
+        [
+            ($d.user_header != "" and $d.auth == false)
+            "userHeader requires auth"
         ]
     ]
 

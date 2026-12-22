@@ -1,5 +1,5 @@
 {
-    "$schema": "https://schemas.bfren.dev/docker/caddy-proxy/domains/2026-11.json",
+    "$schema": "https://schemas.bfren.dev/docker/caddy-proxy/domains/2026-12.json",
     "domains": [
         {
             "primary": "example.com",
