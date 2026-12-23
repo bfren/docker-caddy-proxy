@@ -117,7 +117,16 @@ export def auth_handler [
     let accounts = $names | each {|n| {username: $n, password: ($users | get $n)} }
     {
         handler: "authentication"
-        providers: {http_basic: {accounts: $accounts, hash: {algorithm: "bcrypt"}, realm: "restricted"}}
+        providers: {
+            http_basic: {
+                accounts: $accounts
+                hash: {algorithm: "bcrypt"}
+                # browsers send the password with every request, and each bcrypt check takes about a second of CPU time -
+                # so remember the results. Don't lower the bcrypt cost instead: it makes stolen hashes easier to crack.
+                hash_cache: {}
+                realm: "restricted"
+            }
+        }
     }
 }
 

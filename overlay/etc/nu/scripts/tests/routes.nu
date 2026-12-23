@@ -244,6 +244,12 @@ export def auth_handler__list_uses_named_users [] {
     assert equal [{username: "alice", password: "hash2"}] $result.providers.http_basic.accounts
 }
 
+export def auth_handler__caches_password_checks [] {
+    let result = auth_handler true {bob: "hash1"}
+
+    assert equal {} ($result.providers.http_basic | get --optional hash_cache)
+}
+
 
 #======================================================================================================================
 # domain_route
@@ -311,6 +317,14 @@ export def domain_route__adds_auth_when_enabled [] {
     let result = domain_route $d (helpers opts) | to json
 
     assert str contains $result "http_basic"
+    assert str contains $result "hash_cache"
+}
+
+export def domain_route__does_not_add_auth_by_default [] {
+    let result = domain_route (helpers domain) (helpers opts) | to json
+
+    assert not ($result | str contains "http_basic")
+    assert not ($result | str contains "hash_cache")
 }
 
 export def domain_route__sets_user_header_straight_after_auth [] {

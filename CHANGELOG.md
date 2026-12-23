@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - Unreleased
+
+### Fixed
+
+- Sites with `auth` no longer take about a second longer to answer every request. Caddy checked the password against its
+  bcrypt hash each time - it now remembers the result, so only the first request is slow. Caddy keeps the passwords
+  people log in with in memory to do this.
+
+  Starting the new image regenerates the configuration, so there is nothing else to do - except for domains with
+  `"custom": true`, whose files are left alone. For those, add `"hash_cache": {}` to `http_basic` in
+  `/sites/<primary>.json` and run `proxy-regenerate`.
+
 ## [2.1.0] - 2026-12-22
 
 ### Added
@@ -135,6 +147,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `auth` in `conf.json` must be `true`, `false` or a list of user names. Anything else (e.g. `"auth": "fred"` instead
   of `["fred"]`) was treated as `true`, letting every user in - it is now a configuration error.
 
+[2.1.1]: https://github.com/bfren/docker-caddy-proxy/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.9...v2.1.0
 [2.0.9]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.8...v2.0.9
 [2.0.8]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.7...v2.0.8

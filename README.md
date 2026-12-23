@@ -84,7 +84,7 @@ Images are published to Docker Hub (`bfren/caddy-proxy`) and Quay.io (`quay.io/b
 | `latest`  |         | You always want the newest image           |
 | `MAJOR`   | `2`     | You want updates, but not breaking changes |
 | `MINOR`   | `2.1`   | You want fixes only - **recommended**      |
-| `VERSION` | `2.1.0` | You want to pin this image exactly         |
+| `VERSION` | `2.1.1` | You want to pin this image exactly         |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
@@ -333,6 +333,8 @@ Run these with `docker exec <container> <command>`, e.g. `docker exec proxy prox
 | `proxy-deluser <username>`            | Remove a basic auth user.                                                    |
 
 Passwords are stored as bcrypt hashes, but `proxy-adduser` takes the password as an argument, so it may be saved in your shell history.
+
+Checking a bcrypt hash is slow on purpose (about a second), and browsers send the password with every request, so Caddy remembers the results. Only the first request with a password is slow, until Caddy restarts or its configuration changes. This means Caddy keeps the passwords people log in with in memory, unencrypted.
 
 ## Migrating from nginx-proxy
 
