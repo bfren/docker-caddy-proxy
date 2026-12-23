@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.2] - 2026-12-23
+
+### Changed
+
+- Base image updated to `bfren/alpine-s6` [7.1.3](https://github.com/bfren/docker-alpine-s6/blob/v7.1.3/CHANGELOG.md),
+  which includes `tzdata`, so setting `BF_TZ` no longer needs network access when the container starts. Caddy stays on
+  2.11.9.
+
+### Security
+
+- The cron job that updates the PEM files every 15 minutes runs as `www` instead of root
+  ([docker-alpine-s6#228](https://github.com/bfren/docker-alpine-s6/issues/228)).
+
 ## [2.1.1] - 2026-12-23
 
 ### Fixed
@@ -147,6 +160,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `auth` in `conf.json` must be `true`, `false` or a list of user names. Anything else (e.g. `"auth": "fred"` instead
   of `["fred"]`) was treated as `true`, letting every user in - it is now a configuration error.
 
+[2.1.2]: https://github.com/bfren/docker-caddy-proxy/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/bfren/docker-caddy-proxy/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.9...v2.1.0
 [2.0.9]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.8...v2.0.9

@@ -123,6 +123,8 @@ export def auth_handler [
                 hash: {algorithm: "bcrypt"}
                 # browsers send the password with every request, and each bcrypt check takes about a second of CPU time -
                 # so remember the results. Don't lower the bcrypt cost instead: it makes stolen hashes easier to crack.
+                # The cache holds plaintext passwords in memory, and Caddy has no option to hash them - accepted, as
+                # anyone who can read Caddy's memory can also see passwords arriving with each request.
                 hash_cache: {}
                 realm: "restricted"
             }
