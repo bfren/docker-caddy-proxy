@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.3] - 2026-12-24
+
+### Security
+
+- Files in `/sites` are now readable only by their owner, `www` (UID 1000), as in `/ssl`. Before, any user on the host
+  could read them, including the password hashes of sites with `auth` and any secrets in your own routes
+  ([rivendell#163](https://github.com/bfren/rivendell/issues/163)).
+
+  Existing files are changed when the new image starts. If another user on the host reads or edits them (e.g. a backup
+  job), run it as UID 1000 or root.
+
 ## [2.1.2] - 2026-12-23
 
 ### Changed
@@ -160,6 +171,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `auth` in `conf.json` must be `true`, `false` or a list of user names. Anything else (e.g. `"auth": "fred"` instead
   of `["fred"]`) was treated as `true`, letting every user in - it is now a configuration error.
 
+[2.1.3]: https://github.com/bfren/docker-caddy-proxy/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/bfren/docker-caddy-proxy/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/bfren/docker-caddy-proxy/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/bfren/docker-caddy-proxy/compare/v2.0.9...v2.1.0
