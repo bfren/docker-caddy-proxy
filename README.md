@@ -84,7 +84,7 @@ Images are published to Docker Hub (`bfren/caddy-proxy`) and Quay.io (`quay.io/b
 | `latest`  |         | You always want the newest image           |
 | `MAJOR`   | `2`     | You want updates, but not breaking changes |
 | `MINOR`   | `2.1`   | You want fixes only - **recommended**      |
-| `VERSION` | `2.1.2` | You want to pin this image exactly         |
+| `VERSION` | `2.1.3` | You want to pin this image exactly         |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
@@ -108,7 +108,7 @@ Caddy runs as `www` and needs no extra capabilities: Docker lets unprivileged us
 | `/sites` | Per-domain Caddy configuration - see [below](#custom-domain-configuration).      |
 | `/www`   | `/www/public` is served for `BF_PROXY_DOMAIN`, with the maintenance page.        |
 
-Everything in the volumes is owned by `www` (UID / GID 1000), and `/ssl` is readable only by its owner. On the host, edit the files as UID 1000 (usually the first user account) or with `sudo`.
+Everything in the volumes is owned by `www` (UID / GID 1000), and `/ssl` and `/sites` are readable only by their owner. On the host, edit the files as UID 1000 (usually the first user account) or with `sudo`.
 
 ### Environment Variables
 
