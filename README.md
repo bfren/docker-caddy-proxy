@@ -419,4 +419,4 @@ Only Hetzner is built in, but domains hosted anywhere can use it by [delegating 
 
 ## Copyright
 
-> Copyright (c) 2020-2026 [bfren](https://bfren.dev) (unless otherwise stated)
+> Copyright (c) 2020-2027 [bfren](https://bfren.dev) (unless otherwise stated)
