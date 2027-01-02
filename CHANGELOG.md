@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.4] - 2027-01-02
+
+### Security
+
+- Base image updated to `bfren/alpine-s6` [7.1.4](https://github.com/bfren/docker-alpine-s6/blob/v7.1.4/CHANGELOG.md),
+  which fixes three vulnerabilities in BusyBox: CVE-2025-60876 and CVE-2026-124747 in `wget`, and CVE-2026-38755 in
+  `ash`. `wget` now refuses URLs containing unencoded spaces or control characters, and `ash` stops with an error when
+  function calls are nested 1,000 deep.
+
 ## [2.1.3] - 2026-12-24
 
 ### Security
@@ -171,6 +180,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `auth` in `conf.json` must be `true`, `false` or a list of user names. Anything else (e.g. `"auth": "fred"` instead
   of `["fred"]`) was treated as `true`, letting every user in - it is now a configuration error.
 
+[2.1.4]: https://github.com/bfren/docker-caddy-proxy/compare/v2.1.3...v2.1.4
 [2.1.3]: https://github.com/bfren/docker-caddy-proxy/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/bfren/docker-caddy-proxy/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/bfren/docker-caddy-proxy/compare/v2.1.0...v2.1.1
