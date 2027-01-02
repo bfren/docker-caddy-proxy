@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.1.4] - 2027-01-02
 
+### Changed
+
+- The list of AI training crawlers is updated to
+  [ai.robots.txt v2.4](https://github.com/ai-robots-txt/ai.robots.txt/releases/tag/v2.4) (was v2.0). With
+  `BF_PROXY_BLOCK_AI_BOTS=1`, ElevenlabsCrawler, Hunyuan, MoonshotBot and YiBot are now blocked too.
+
 ### Security
 
 - Base image updated to `bfren/alpine-s6` [7.1.4](https://github.com/bfren/docker-alpine-s6/blob/v7.1.4/CHANGELOG.md),

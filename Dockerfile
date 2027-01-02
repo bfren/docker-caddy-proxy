@@ -44,7 +44,7 @@ ARG BF_PUBLISHING
 ARG BF_VERSION
 
 # release of https://github.com/ai-robots-txt/ai.robots.txt used for the list of AI training crawlers to block
-ARG AI_ROBOTS_VERSION=v2.0
+ARG AI_ROBOTS_VERSION=v2.4
 
 # 443/udp is used for HTTP/3
 EXPOSE 80 443 443/udp

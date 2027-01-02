@@ -148,7 +148,7 @@ See [Alpine + S6](https://github.com/bfren/docker-alpine-s6#environment-variable
 | `CADDY_VERSION`         | Caddy release to build.    | `2.11.9`                                      |
 | `CADDY_HETZNER_VERSION` | caddy-dns/hetzner release. | `2.0.1`                                       |
 | `CADDY_BUILDER`         | xcaddy build image.        | `quay.io/bfren-bin/caddy:2.11-builder-alpine` |
-| `AI_ROBOTS_VERSION`     | ai.robots.txt release.     | `v2.0`                                        |
+| `AI_ROBOTS_VERSION`     | ai.robots.txt release.     | `v2.4`                                        |
 
 ## How It Works
 
