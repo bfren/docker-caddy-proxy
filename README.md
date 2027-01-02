@@ -84,7 +84,7 @@ Images are published to Docker Hub (`bfren/caddy-proxy`) and Quay.io (`quay.io/b
 | `latest`  |         | You always want the newest image           |
 | `MAJOR`   | `2`     | You want updates, but not breaking changes |
 | `MINOR`   | `2.1`   | You want fixes only - **recommended**      |
-| `VERSION` | `2.1.3` | You want to pin this image exactly         |
+| `VERSION` | `2.1.4` | You want to pin this image exactly         |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
@@ -148,7 +148,7 @@ See [Alpine + S6](https://github.com/bfren/docker-alpine-s6#environment-variable
 | `CADDY_VERSION`         | Caddy release to build.    | `2.11.9`                                      |
 | `CADDY_HETZNER_VERSION` | caddy-dns/hetzner release. | `2.0.1`                                       |
 | `CADDY_BUILDER`         | xcaddy build image.        | `quay.io/bfren-bin/caddy:2.11-builder-alpine` |
-| `AI_ROBOTS_VERSION`     | ai.robots.txt release.     | `v2.0`                                        |
+| `AI_ROBOTS_VERSION`     | ai.robots.txt release.     | `v2.4`                                        |
 
 ## How It Works
 
@@ -419,4 +419,4 @@ Only Hetzner is built in, but domains hosted anywhere can use it by [delegating 
 
 ## Copyright
 
-> Copyright (c) 2020-2026 [bfren](https://bfren.dev) (unless otherwise stated)
+> Copyright (c) 2020-2027 [bfren](https://bfren.dev) (unless otherwise stated)
